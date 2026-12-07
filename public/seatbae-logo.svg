@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Seatbae Logo">
+  <circle cx="200" cy="200" r="192" fill="#FFFFFF" />
+  <circle cx="200" cy="200" r="176" fill="none" stroke="#E50914" stroke-width="24" />
+  <text
+    x="200"
+    y="224"
+    text-anchor="middle"
+    font-family="'Outfit', 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif"
+    font-weight="900"
+    font-style="italic"
+    font-size="82"
+    letter-spacing="-2"
+  >
+    <tspan fill="#0B1117">Seat</tspan><tspan fill="#E50914">bae</tspan>
+  </text>
+</svg>
