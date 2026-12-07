@@ -23,8 +23,8 @@ import {
   DEFAULT_SEAT_STICKER_DESIGN,
   DEFAULT_COUNTER_STICKER_DESIGN
 } from './utils/stickerCanvas';
+import { API_BASE, getDefaultWebsiteUrl } from './config';
 
-const API_BASE = '/api';
 const TOKEN_STORAGE_KEY = 'seatbae_dashboard_token';
 
 export default function App() {
@@ -51,10 +51,7 @@ export default function App() {
   const prevOrderCountRef = useRef(0);
 
   // QR Generator state
-  const defaultWebsiteUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.protocol}//${window.location.hostname}:5173`
-      : 'http://localhost:5173';
+  const defaultWebsiteUrl = getDefaultWebsiteUrl();
   const [qrType, setQrType] = useState('seat');
   const [selectedScreen, setSelectedScreen] = useState('Screen 1');
   const [selectedRow, setSelectedRow] = useState('A');

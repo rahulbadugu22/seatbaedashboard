@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Lock, Mail, Eye, EyeOff, AlertCircle, ShieldCheck, Sparkles } from 'lucide-react';
+import { API_BASE } from '../config';
 
 export default function LoginScreen({ onLoginSuccess }) {
   const [email, setEmail] = useState('');
@@ -13,7 +14,7 @@ export default function LoginScreen({ onLoginSuccess }) {
     setError('');
     setIsLoading(true);
     try {
-      const res = await fetch('/api/dashboard/login', {
+      const res = await fetch(`${API_BASE}/dashboard/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
@@ -25,7 +26,7 @@ export default function LoginScreen({ onLoginSuccess }) {
       }
       onLoginSuccess(data.token, data.user);
     } catch {
-      setError('Cannot connect to Seatbae backend server on port 5000.');
+      setError(`Cannot connect to Seatbae backend server (${API_BASE}).`);
     } finally {
       setIsLoading(false);
     }
